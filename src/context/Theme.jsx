@@ -1,5 +1,5 @@
 import { createContext } from "react";
 
-const Theme = createContext("light");
+const Theme = createContext({ theme: "light", setTheme: () => {} });
 
 export default Theme;

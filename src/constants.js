@@ -1,0 +1,32 @@
+export const tabs = [
+  {
+    path: "/software",
+    title: "software",
+    description: "Here is where all proprietary software live"
+  },
+  {
+    path: "/category",
+    title: "Categories",
+    description: "Looking for a software but you don't know it's name ? Check out categories"
+  },
+  {
+    path: "/user",
+    title: "Users",
+    description: "Manage users, admin reserved"
+  },
+  {
+    path: "/review",
+    title: "Reviews",
+    description: "Create, see and edit reviews"
+  },
+  {
+    path: "/history",
+    title: "History",
+    description: "See your history"
+  },
+  {
+    path: "/alternative",
+    title: "Alternatives",
+    description: "Here is the FOSS software"
+  }
+]

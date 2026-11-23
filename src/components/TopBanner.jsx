@@ -1,8 +1,8 @@
 import { useContext } from "react";
 import Theme from "../context/Theme";
 
-function TopBanner({ setTheme }) {
-  const theme = useContext(Theme);
+function TopBanner() {
+  const { theme, setTheme } = useContext(Theme);
 
   function toggleTheme() {
     setTheme(theme === "light" ? "dark" : "light");
