@@ -9,7 +9,7 @@ import { Link } from "react-router";
 function LeftBanner() {
   return (
     <nav className="left-banner">
-      <Link to={"/home"}>
+      <Link to={"/"}>
         <img src={useContext(Theme).theme === "light" ? blackLogo : whiteLogo} alt="SwitchOpen logo"/>
       </Link>
       {tabs.map(
