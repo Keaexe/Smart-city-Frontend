@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import Theme from './context/Theme'
 import { RouterProvider } from 'react-router/dom';
 import router from './Router';

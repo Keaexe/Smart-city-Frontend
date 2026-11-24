@@ -9,10 +9,10 @@ function TopBanner() {
   }
 
   return (
-    <>
+    <header className="top-banner">
       <h1>Switch Open</h1>
       <button onClick={toggleTheme}>☀️/🌕</button>
-    </>
+    </header>
   )
 }
 

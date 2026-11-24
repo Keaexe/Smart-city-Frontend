@@ -4,11 +4,13 @@ import LeftBanner from "./LeftBanner";
 
 function Layout() {
   return (
-    <>
+    <div className="layout">
       <TopBanner />
       <LeftBanner />
-      <Outlet />
-    </>
+      <main className="main-content">
+        <Outlet />
+      </main>
+    </div>
   );
 }
 

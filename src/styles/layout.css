@@ -1,0 +1,31 @@
+/* AI MADE */
+
+/* Shell */
+
+.layout {
+  display: grid;
+  grid-template: var(--header-height) 1fr / var(--sidebar-width) minmax(0, 1fr);
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  min-height: 100vh;
+}
+
+.main-content {
+  grid-area: main;
+  padding: var(--gutter);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+
+  .layout {
+    grid-template: var(--header-height) auto 1fr / minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main";
+  }
+}
