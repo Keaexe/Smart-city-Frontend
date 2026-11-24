@@ -5,7 +5,7 @@ import Home from "./components/Home";
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: "/home",
     element: <Layout />,
     children: [
       { index: true, element: <Home /> }, // default child
