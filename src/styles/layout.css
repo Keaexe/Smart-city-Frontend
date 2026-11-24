@@ -9,6 +9,19 @@
     "sidebar header"
     "sidebar main";
   min-height: 100vh;
+  color-scheme: light;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.layout[data-theme="dark"] {
+  color-scheme: dark;
+  background: #1a1a1a;
+  color: #f5f5f5;
+}
+
+.layout a {
+  color: inherit;
 }
 
 .main-content {
