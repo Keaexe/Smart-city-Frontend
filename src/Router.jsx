@@ -11,7 +11,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> }, // default child
       ...tabs.map(tab => ({
         path: tab.path,
-        element: <h1>Place here the {tab.title} component</h1>,
+        element: tab.component
       })),
       { path: "*", element: <Home /> },
     ],
