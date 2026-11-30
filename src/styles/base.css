@@ -1,0 +1,38 @@
+/* AI MADE */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-width: 224px;
+  --header-height: 61px;
+  --gutter: 32px;
+  font: 14px/1.4 Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid;
+  border-radius: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}

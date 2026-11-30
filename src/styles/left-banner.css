@@ -1,0 +1,78 @@
+/* AI MADE */
+
+.left-banner {
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  padding: 0 10px 16px;
+  overflow-y: auto;
+  border-right: 1px solid;
+}
+
+.left-banner img {
+  flex-shrink: 0;
+  align-self: flex-start;
+  height: 36px;
+  margin: 12px 8px 30px;
+}
+
+/* Sidebar tabs */
+
+.left-banner a {
+  flex-shrink: 0;
+  padding: 11px;
+  border: 1px none;
+  margin: 1px;
+  text-decoration: none;
+}
+
+.left-banner a.active {
+  margin: 0;
+  border-style: solid;
+  font-weight: 600;
+}
+
+.left-banner a p {
+  margin: 0;
+}
+
+/* Descriptions show in the free space at the bottom of the sidebar */
+.tooltip-text {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  left: 22px;
+  visibility: hidden;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.left-banner a:hover .tooltip-text,
+.left-banner:not(:has(a:hover)) a:focus-visible .tooltip-text {
+  visibility: visible;
+}
+
+/* Small screens: a row of tabs under the header */
+@media (max-width: 720px) {
+  .left-banner {
+    position: static;
+    flex-direction: row;
+    height: auto;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid;
+  }
+
+  .left-banner img {
+    margin: 4px 8px;
+  }
+
+  .tooltip-text {
+    display: none;
+  }
+}
