@@ -1,7 +1,7 @@
 export const tabs = [
   {
     path: "/software",
-    title: "software",
+    title: "Software",
     description: "Here is where all proprietary software live"
   },
   {
@@ -22,7 +22,7 @@ export const tabs = [
   {
     path: "/history",
     title: "History",
-    description: "See your history"
+    description: "See history"
   },
   {
     path: "/alternative",
