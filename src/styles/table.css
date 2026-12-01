@@ -2,6 +2,16 @@
 
 /* Tables */
 
+/* Rows of the Software list: every row shares the same columns */
+.software-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(8rem, 1fr) minmax(12rem, 3fr) max-content;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  text-align: left;
+}
+
 .table-wrapper {
   overflow-x: auto;
 }

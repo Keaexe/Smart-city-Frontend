@@ -1,6 +1,6 @@
 import Software from "./components/Software";
 
-export const tabs = [
+export const TABS = [
   {
     path: "/software",
     title: "Software",
@@ -38,3 +38,5 @@ export const tabs = [
     component: <h1>This is the alternatives component</h1>
   }
 ]
+
+export const API_PATH = "https://example.com";

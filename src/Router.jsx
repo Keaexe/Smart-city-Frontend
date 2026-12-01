@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import { tabs } from "./constants";
+import { TABS } from "./constants";
 import Layout from "./components/Layout";
 import Home from "./components/Home";
 
@@ -9,7 +9,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> }, // default child
-      ...tabs.map(tab => ({
+      ...TABS.map(tab => ({
         path: tab.path,
         element: tab.component
       })),
