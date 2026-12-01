@@ -2,14 +2,23 @@
 
 /* Tables */
 
-/* Rows of the Software list: every row shares the same columns */
+/* Rows of the Software list: every row, header included, shares the same columns.
+   The actions column has a fixed width so the header lines up with the rows. */
 .software-row {
   display: grid;
-  grid-template-columns: 4rem minmax(8rem, 1fr) minmax(12rem, 3fr) max-content;
+  grid-template-columns: 4rem minmax(8rem, 1fr) minmax(12rem, 3fr) 14rem;
   align-items: center;
   gap: 16px;
   padding: 12px 0;
   text-align: left;
+}
+
+/* Same side padding as the antd Listy items below it */
+.software-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .table-wrapper {

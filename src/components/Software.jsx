@@ -43,6 +43,12 @@ export default function Software() {
       <br />
       <Input.Search placeholder="Search a software by name" onSearch={setQuery} style={{ width: 200 }} />
       <br />
+      <div className="software-row software-header">
+        <span>ID</span>
+        <span>Name</span>
+        <span>Description</span>
+        <span>Actions</span>
+      </div>
       <Listy
         virtual
         items={items}
