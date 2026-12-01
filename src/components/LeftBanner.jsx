@@ -12,11 +12,12 @@ function LeftBanner() {
       <Link to={"/"}>
         <img src={useContext(Theme).theme === "light" ? blackLogo : whiteLogo} alt="SwitchOpen logo"/>
       </Link>
-      {TABS.map(
-          tab => <Tab key={tab.title} content={tab}/>
-      )}
+      {
+        TABS.map(tab =>
+          <Tab key={tab.path} content={tab}></Tab>
+        )
+      }
     </nav>
   );
 }
-
 export default LeftBanner;

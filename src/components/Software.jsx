@@ -19,13 +19,13 @@ export default function Software() {
       setSoftware([
         {
           id: 1,
-          name: "suu",
-          short_description: "lqfskjdqm"
+          name: "Word",
+          short_description: "ça écrit, mais ça passe son temps à replacer des images"
         },
         {
           id: 2,
-          name: "suu",
-          short_description: "lqfskjdqm"
+          name: "Chrome",
+          short_description: "Combien de giga de RAM tu veux Chrome ? Chrome : \"oui\""
         }
       ]);
     } catch (e) {
@@ -90,7 +90,7 @@ export default function Software() {
             <span>{item.short_description}</span>
             <span>
               <Flex gap="small" wrap>
-              <Button onClick={() => navigate(TABS[0].path + "/" + item.id)}>See/Modify</Button>
+              <Button onClick={() => navigate(item.id.toString(), {relative: "path"})}>See/Modify</Button>
 
               <Popconfirm
                 title="Delete"
