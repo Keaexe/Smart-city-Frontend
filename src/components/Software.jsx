@@ -1,34 +1,62 @@
-import { Flex, Listy, Popconfirm, Input, Spin, Button } from 'antd';
+import { Flex, Listy, Popconfirm, Input, Spin, Button, notification } from 'antd';
 import { API_PATH, TABS } from '../constants';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
 
 export default function Software() {
   const [software, setSoftware] = useState(null);
   const [query, setQuery] = useState("");
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
-
+  const [notifAPI, antdContextHolder] = notification.useNotification();
   useEffect(() => {fetchAll()}, []);
 
   async function fetchAll() {
-    // const res = await fetch(API_PATH + "/software/all");
-    // setSoftware(await res.json());
-    setSoftware([
-      {
-        id: 1,
-        name: "suu",
-        short_description: "lqfskjdqm"
+    try {
+      // const res = await fetch(API_PATH + "/software/all");
+      // if (!res.ok){throw Error(res.status)}
+      // setSoftware(await res.json());
+      setSoftware([
+        {
+          id: 1,
+          name: "suu",
+          short_description: "lqfskjdqm"
+        },
+        {
+          id: 2,
+          name: "suu",
+          short_description: "lqfskjdqm"
+        }
+      ]);
+    } catch (e) {
+      setError(e);
+    }
+  }
+
+  async function deleteSoftware(id) {
+    try {
+      const res = await fetch(API_PATH + "/software/" + id, { method: "delete" });
+      if (res.ok) {
+        setSoftware(list => list.filter(e => e.id !== id));
       }
-    ]);
+      // else error notification with antd
+      else {
+        notifAPI.error({
+          title: "Could not delete software",
+          description: res.status + res.statusText
+        })
+      }
+    } catch {
+      notifAPI.error({
+        title: "Could not delete software",
+        description: "The connection with the server failed, check your internet"
+      })
+    }
   }
 
-  function deleteSoftware(id) {
-    // make the call
-    // if call is ok
-    setSoftware(list => list.filter(e => e.id !== id));
-    // else error notification with antd
+  if (error) {
+    return <p style={{color: "red"}}> Could not fetch software:<br/>{ error.message } </p>
   }
-
   if (!software) {
     return <Spin />;
   }
@@ -39,6 +67,7 @@ export default function Software() {
 
   return (
     <>
+      {antdContextHolder}
       <h1>Software</h1>
       <br />
       <Input.Search placeholder="Search a software by name" onSearch={setQuery} style={{ width: 200 }} />
@@ -66,7 +95,7 @@ export default function Software() {
               <Popconfirm
                 title="Delete"
                 description="Are you sure to delete this software?"
-                onConfirm={() => deleteSoftware(item.id)}
+                onConfirm={() => { deleteSoftware(item.id) }}
                 okText="Yes"
                 cancelText="No"
               >
