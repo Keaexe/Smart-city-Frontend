@@ -13,21 +13,21 @@ export default function Software() {
 
   async function fetchAll() {
     try {
-      // const res = await fetch(API_PATH + "/software/all");
-      // if (!res.ok){throw Error(res.status)}
-      // setSoftware(await res.json());
-      setSoftware([
-        {
-          id: 1,
-          name: "Word",
-          short_description: "ça écrit, mais ça passe son temps à replacer des images"
-        },
-        {
-          id: 2,
-          name: "Chrome",
-          short_description: "Combien de giga de RAM tu veux Chrome ? Chrome : \"oui\""
-        }
-      ]);
+      const res = await fetch(API_PATH + "/software/all");
+      if (!res.ok){throw Error(res.status)}
+      setSoftware(await res.json());
+      // setSoftware([
+      //   {
+      //     id: 1,
+      //     name: "Word",
+      //     short_description: "ça écrit, mais ça passe son temps à replacer des images"
+      //   },
+      //   {
+      //     id: 2,
+      //     name: "Chrome",
+      //     short_description: "Combien de giga de RAM tu veux Chrome ? Chrome : \"oui\""
+      //   }
+      // ]);
     } catch (e) {
       setError(e);
     }

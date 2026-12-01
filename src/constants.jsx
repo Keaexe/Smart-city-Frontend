@@ -1,4 +1,4 @@
-export const API_PATH = "https://example.com";
+export const API_PATH = "http://localhost:3000/API/V1";
 export const TABS = [
   {
     path: "/software",
