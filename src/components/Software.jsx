@@ -1,5 +1,5 @@
 import { Flex, Listy, Popconfirm, Input, Spin, Button, notification } from 'antd';
-import { API_PATH, TABS } from '../constants';
+import { API_PATH } from '../constants';
 import { useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
 
@@ -14,7 +14,9 @@ export default function Software() {
   async function fetchAll() {
     try {
       const res = await fetch(API_PATH + "/software/all");
-      if (!res.ok){throw Error(res.status)}
+      if (!res.ok) {
+        throw Error(res.status + " " + res.statusText)
+      }
       setSoftware(await res.json());
       // setSoftware([
       //   {
@@ -43,7 +45,7 @@ export default function Software() {
       else {
         notifAPI.error({
           title: "Could not delete software",
-          description: res.status + res.statusText
+          description: res.status + " " + res.statusText
         })
       }
     } catch {
