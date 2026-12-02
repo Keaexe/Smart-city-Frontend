@@ -1,7 +1,5 @@
 /* AI MADE */
 
-/* Tables */
-
 /* Rows of the Software list: every row, header included, shares the same columns.
    The actions column has a fixed width so the header lines up with the rows. */
 .software-row {
@@ -10,7 +8,6 @@
   align-items: center;
   gap: 16px;
   padding: 12px 0;
-  text-align: left;
 }
 
 /* Same side padding as the antd Listy items below it */
@@ -18,82 +15,5 @@
   padding: 12px 16px;
   border-bottom: 1px solid;
   font-size: 12px;
-  font-weight: 600;
-}
-
-.table-wrapper {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-th,
-td {
-  padding: 12px;
-  border: 1px solid;
-  text-align: left;
-}
-
-th {
-  height: 48px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-td {
-  height: 78px;
-}
-
-.main-content td img {
-  display: block;
-  width: 40px;
-  height: 40px;
-  border: 1px solid;
-}
-
-.actions a,
-.actions button {
-  height: auto;
-  margin-right: 12px;
-  padding: 0;
-  border: 0;
-  font-size: 12px;
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.table-footer {
-  align-items: flex-start;
-  margin-top: 24px;
-}
-
-.table-footer p {
-  margin: 0 0 4px;
-  font-size: 12px;
-}
-
-.table-footer .total {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pagination {
-  display: flex;
-  gap: 8px;
-}
-
-.pagination button {
-  height: 33px;
-  padding: 0 10px;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.pagination [aria-current="page"] {
   font-weight: 600;
 }

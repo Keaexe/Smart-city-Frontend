@@ -14,6 +14,7 @@
 }
 
 .left-banner img {
+  display: block;
   flex-shrink: 0;
   align-self: flex-start;
   height: 36px;
@@ -22,21 +23,19 @@
 
 /* Sidebar tabs */
 
-.left-banner a {
+.tab {
   flex-shrink: 0;
   padding: 11px;
-  border: 1px none;
-  margin: 1px;
+  border: 1px solid transparent;
   text-decoration: none;
 }
 
-.left-banner a.active {
-  margin: 0;
-  border-style: solid;
+.tab.active {
+  border-color: currentColor;
   font-weight: 600;
 }
 
-.left-banner a p {
+.tab p {
   margin: 0;
 }
 
@@ -51,8 +50,8 @@
   font-weight: 400;
 }
 
-.left-banner a:hover .tooltip-text,
-.left-banner:not(:has(a:hover)) a:focus-visible .tooltip-text {
+.tab:hover .tooltip-text,
+.tab:focus-visible .tooltip-text {
   visibility: visible;
 }
 
