@@ -10,6 +10,7 @@ const router = createBrowserRouter([
     path: "/",
     element: <Layout />,
     children: [
+      { index: true, element: <Home /> }, // default child
       {
         path: TABS[0].path,
         children: [
@@ -37,7 +38,6 @@ const router = createBrowserRouter([
         path: TABS[5].path,
         element: <h1>This is the alternatives component</h1>
       },
-      { path: "*", element: <Home /> }
     ],
   },
 ]);
