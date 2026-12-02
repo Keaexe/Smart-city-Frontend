@@ -94,6 +94,7 @@ export default function SoftwareDetails() {
         </Form.Item>
         <Form.Item>
           <Button type="primary" htmlType="submit" loading={saving}>Save</Button>
+          <Button htmlType="reset" style={{ marginLeft: 8 }}>Reset</Button>
         </Form.Item>
       </Form>
     </>
