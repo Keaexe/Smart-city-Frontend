@@ -73,6 +73,7 @@ export default function SoftwareDetails() {
         <br />
         Last modified: {new Date(software.last_modified).toLocaleString("fr")} by {software.last_modified_by}
       </p>
+      <img src={software.picture} alt="Software Logo" />
       <Form
         layout="vertical"
         initialValues={software}
@@ -92,6 +93,9 @@ export default function SoftwareDetails() {
         <Form.Item label={null} name="is_open" valuePropName="checked">
           <Checkbox>Open Source</Checkbox>
         </Form.Item>
+        <img src={software.screenshot_1} alt="Screenshot 1" />
+        <img src={software.screenshot_2} alt="Screenshot 2" />
+        <img src={software.screenshot_3} alt="Screenshot 3" />
         <Form.Item>
           <Button type="primary" htmlType="submit" loading={saving}>Save</Button>
           <Button htmlType="reset" style={{ marginLeft: 8 }}>Reset</Button>
