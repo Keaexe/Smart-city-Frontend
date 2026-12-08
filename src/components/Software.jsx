@@ -80,6 +80,7 @@ export default function Software() {
       {antdContextHolder}
       <h1>Software</h1>
       <br />
+      <Flex justify="space-between">
       <Input.Search
         placeholder="Search a software"
         onChange={(e) => {
@@ -89,6 +90,8 @@ export default function Software() {
         }}
         style={{ width: 200 }}
       />
+      <Button type="primary" onClick={() => navigate("new", {relative: "path"})}>Add software</Button>
+      </Flex>
       <br />
       <div className="software-row software-header">
         <span>ID</span>
