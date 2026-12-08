@@ -10,11 +10,12 @@ export default function Software() {
   const [page, setPage] = useState(1);
   const navigate = useNavigate();
   const [notifAPI, antdContextHolder] = notification.useNotification();
-  useEffect(() => {fetchAll()}, []);
+  useEffect(() => {fetchSoftware()}, []);
 
-  async function fetchAll() {
+  async function fetchSoftware(name) {
     try {
-      const res = await fetch(API_PATH + "/software/search");
+      const res = await fetch(API_PATH + "/software/search"
+        + (name ? "?name=" + encodeURIComponent(name) : ""));
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
@@ -26,7 +27,8 @@ export default function Software() {
 
   async function loadMore() {
     try {
-      const res = await fetch(API_PATH + "/software/search?page=" + (page + 1));
+      const res = await fetch(API_PATH + "/software/search?page=" + (page + 1)
+        + (query ? "&name=" + encodeURIComponent(query) : ""));
       if (res.status === 404) {
         notifAPI.info({ title: "No more software to load" });
         return;
@@ -73,10 +75,6 @@ export default function Software() {
     return <Spin />;
   }
 
-  const items = software.filter(e =>
-    e.name.toLowerCase().includes(query.toLowerCase())
-  );
-
   return (
     <>
       {antdContextHolder}
@@ -84,7 +82,11 @@ export default function Software() {
       <br />
       <Input.Search
         placeholder="Search a software"
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setPage(1);
+          fetchSoftware(e.target.value);
+        }}
         style={{ width: 200 }}
       />
       <br />
@@ -96,7 +98,7 @@ export default function Software() {
       </div>
       <Listy
         virtual
-        items={items}
+        items={software}
         height={400}
         rowKey="id"
         itemRender={item => (
