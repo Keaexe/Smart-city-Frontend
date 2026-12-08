@@ -16,6 +16,10 @@ export default function Software() {
     try {
       const res = await fetch(API_PATH + "/software/search"
         + (name ? "?name=" + encodeURIComponent(name) : ""));
+      if (res.status === 404) { // no software for the search
+        setSoftware([]);
+        return;
+      }
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
