@@ -18,18 +18,6 @@ export default function Software() {
         throw Error(res.status + " " + res.statusText)
       }
       setSoftware(await res.json());
-      // setSoftware([
-      //   {
-      //     id: 1,
-      //     name: "Word",
-      //     short_description: "ça écrit, mais ça passe son temps à replacer des images"
-      //   },
-      //   {
-      //     id: 2,
-      //     name: "Chrome",
-      //     short_description: "Combien de giga de RAM tu veux Chrome ? Chrome : \"oui\""
-      //   }
-      // ]);
     } catch (e) {
       setError(e);
     }
@@ -40,9 +28,7 @@ export default function Software() {
       const res = await fetch(API_PATH + "/software/" + id, { method: "delete" });
       if (res.ok) {
         setSoftware(list => list.filter(e => e.id !== id));
-      }
-      // else error notification with antd
-      else {
+      } else {
         notifAPI.error({
           title: "Could not delete software",
           description: res.status + " " + res.statusText
@@ -72,7 +58,11 @@ export default function Software() {
       {antdContextHolder}
       <h1>Software</h1>
       <br />
-      <Input.Search placeholder="Search a software by name" onSearch={setQuery} style={{ width: 200 }} />
+      <Input.Search
+        placeholder="Search a software by name"
+        onChange={(e) => setQuery(e.target.value)}
+        style={{ width: 200 }}
+      />
       <br />
       <div className="software-row software-header">
         <span>ID</span>
