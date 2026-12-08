@@ -58,7 +58,7 @@ export default function SoftwareDetails() {
   }
 
   if (error) {
-    return <p style={{color: "red"}}> Could not fetch software:<br/>{ error.message } </p>
+    return <p style={{ color: "red" }}> Could not fetch software:<br />{error.message} </p>
   }
   if (!software) {
     return <Spin />;
@@ -67,7 +67,7 @@ export default function SoftwareDetails() {
   const required = [{ required: true, whitespace: true }];
 
   // the field value becomes the selected File; beforeUpload returning false prevents antd from uploading it
-  const ModifyButton = (name) => (
+  const ModifyButton = ({ name }) => (
     <Form.Item name={name} getValueFromEvent={(e) => e.file}>
       <Upload beforeUpload={() => false} maxCount={1} accept="image/*">
         <Button>Modify</Button>
