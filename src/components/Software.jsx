@@ -7,6 +7,7 @@ export default function Software() {
   const [software, setSoftware] = useState(null);
   const [query, setQuery] = useState("");
   const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
   const navigate = useNavigate();
   const [notifAPI, antdContextHolder] = notification.useNotification();
   useEffect(() => {fetchAll()}, []);
@@ -20,6 +21,29 @@ export default function Software() {
       setSoftware(await res.json());
     } catch (e) {
       setError(e);
+    }
+  }
+
+  async function loadMore() {
+    try {
+      const res = await fetch(API_PATH + "/software/all?page=" + (page + 1));
+      if (res.status === 404) {
+        notifAPI.info({ title: "No more software to load" });
+        return;
+      }
+      if (!res.ok) {
+        throw Error(res.status + " " + res.statusText);
+      }
+      const next = await res.json();
+      setSoftware(list => [...list, ...next]);
+      setPage(page + 1);
+    } catch (e) {
+      notifAPI.error({
+        title: "Could not load more software",
+        description: e instanceof TypeError
+          ? "The connection with the server failed, check your internet"
+          : e.message
+      });
     }
   }
 
@@ -59,7 +83,7 @@ export default function Software() {
       <h1>Software</h1>
       <br />
       <Input.Search
-        placeholder="Search a software by name"
+        placeholder="Search a software"
         onChange={(e) => setQuery(e.target.value)}
         style={{ width: 200 }}
       />
@@ -98,6 +122,8 @@ export default function Software() {
           </div>
         )}
         />
+      <br />
+      <Button onClick={loadMore}>Load more</Button>
     </>
   );
 }
