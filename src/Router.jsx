@@ -1,7 +1,9 @@
 import { createBrowserRouter } from "react-router";
-import { tabs } from "./constants";
 import Layout from "./components/Layout";
 import Home from "./components/Home";
+import Software from "./components/Software"
+import SoftwareDetails from "./components/SoftwareDetails";
+import { TABS } from "./constants";
 
 const router = createBrowserRouter([
   {
@@ -9,11 +11,33 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> }, // default child
-      ...tabs.map(tab => ({
-        path: tab.path,
-        element: <h1>Place here the {tab.title} component</h1>,
-      })),
-      { path: "*", element: <Home /> },
+      {
+        path: TABS[0].path,
+        children: [
+          {index:true, element: <Software/>},
+          { path: ":id", element: <SoftwareDetails /> }
+        ]
+      },
+      {
+        path: TABS[1].path,
+        element: <h1>This is the category component</h1>
+      },
+      {
+        path: TABS[2].path,
+        element: <h1>This is the user component</h1>
+      },
+      {
+        path: TABS[3].path,
+        element: <h1>This is the review component</h1>
+      },
+      {
+        path: TABS[4].path,
+        element: <h1>This is the history component</h1>
+      },
+      {
+        path: TABS[5].path,
+        element: <h1>This is the alternatives component</h1>
+      },
     ],
   },
 ]);

@@ -7,7 +7,7 @@ function Home() {
   return (
     <>
       <h1>Welcome to SwitchOpen</h1>
-      <img src={useContext(Theme).theme === "light" ? blackLogo : whiteLogo} alt="SwitchOpen logo" height={500} />
+      <img src={useContext(Theme).theme === "light" ? blackLogo : whiteLogo} alt="SwitchOpen logo" height={200} />
     </>
   );
 }
