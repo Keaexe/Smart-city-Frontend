@@ -73,7 +73,7 @@ export default function SoftwareDetails() {
         <br />
         Last modified: {new Date(software.last_modified).toLocaleString("fr")} by {software.last_modified_by}
       </p>
-      <img src={software.picture} alt="Software Logo" />
+      <img src={software.logo} alt="Software Logo" />
       <Form
         layout="vertical"
         initialValues={software}
