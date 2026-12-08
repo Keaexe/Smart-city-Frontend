@@ -14,7 +14,7 @@ export default function Software() {
 
   async function fetchAll() {
     try {
-      const res = await fetch(API_PATH + "/software/all");
+      const res = await fetch(API_PATH + "/software/search");
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
@@ -26,7 +26,7 @@ export default function Software() {
 
   async function loadMore() {
     try {
-      const res = await fetch(API_PATH + "/software/all?page=" + (page + 1));
+      const res = await fetch(API_PATH + "/software/search?page=" + (page + 1));
       if (res.status === 404) {
         notifAPI.info({ title: "No more software to load" });
         return;
