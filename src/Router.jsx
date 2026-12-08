@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import Home from "./components/Home";
 import Software from "./components/Software"
 import SoftwareDetails from "./components/SoftwareDetails";
+import NewSoftware from "./components/NewSoftware";
 import { TABS } from "./constants";
 
 const router = createBrowserRouter([
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
         path: TABS[0].path,
         children: [
           {index:true, element: <Software/>},
+          { path: "new", element: <NewSoftware /> },
           { path: ":id", element: <SoftwareDetails /> }
         ]
       },
@@ -40,6 +42,7 @@ const router = createBrowserRouter([
       },
     ],
   },
+  {path: "*", element: <Home/>}
 ]);
 
 export default router;

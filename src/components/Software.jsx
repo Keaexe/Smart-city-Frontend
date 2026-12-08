@@ -7,31 +7,49 @@ export default function Software() {
   const [software, setSoftware] = useState(null);
   const [query, setQuery] = useState("");
   const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
   const navigate = useNavigate();
   const [notifAPI, antdContextHolder] = notification.useNotification();
-  useEffect(() => {fetchAll()}, []);
+  useEffect(() => {fetchSoftware()}, []);
 
-  async function fetchAll() {
+  async function fetchSoftware(name) {
     try {
-      const res = await fetch(API_PATH + "/software/all");
+      const res = await fetch(API_PATH + "/software/search"
+        + (name ? "?name=" + encodeURIComponent(name) : ""));
+      if (res.status === 404) { // no software for the search
+        setSoftware([]);
+        return;
+      }
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
       setSoftware(await res.json());
-      // setSoftware([
-      //   {
-      //     id: 1,
-      //     name: "Word",
-      //     short_description: "ça écrit, mais ça passe son temps à replacer des images"
-      //   },
-      //   {
-      //     id: 2,
-      //     name: "Chrome",
-      //     short_description: "Combien de giga de RAM tu veux Chrome ? Chrome : \"oui\""
-      //   }
-      // ]);
     } catch (e) {
       setError(e);
+    }
+  }
+
+  async function loadMore() {
+    try {
+      const res = await fetch(API_PATH + "/software/search?page=" + (page + 1)
+        + (query ? "&name=" + encodeURIComponent(query) : ""));
+      if (res.status === 404) {
+        notifAPI.info({ title: "No more software to load" });
+        return;
+      }
+      if (!res.ok) {
+        throw Error(res.status + " " + res.statusText);
+      }
+      const next = await res.json();
+      setSoftware(list => [...list, ...next]);
+      setPage(page + 1);
+    } catch (e) {
+      notifAPI.error({
+        title: "Could not load more software",
+        description: e instanceof TypeError
+          ? "The connection with the server failed, check your internet"
+          : e.message
+      });
     }
   }
 
@@ -40,9 +58,7 @@ export default function Software() {
       const res = await fetch(API_PATH + "/software/" + id, { method: "delete" });
       if (res.ok) {
         setSoftware(list => list.filter(e => e.id !== id));
-      }
-      // else error notification with antd
-      else {
+      } else {
         notifAPI.error({
           title: "Could not delete software",
           description: res.status + " " + res.statusText
@@ -63,16 +79,23 @@ export default function Software() {
     return <Spin />;
   }
 
-  const items = software.filter(e =>
-    e.name.toLowerCase().includes(query.toLowerCase())
-  );
-
   return (
     <>
       {antdContextHolder}
       <h1>Software</h1>
       <br />
-      <Input.Search placeholder="Search a software by name" onSearch={setQuery} style={{ width: 200 }} />
+      <Flex justify="space-between">
+      <Input.Search
+        placeholder="Search a software"
+        onSearch={(value) => {
+          setQuery(value);
+          setPage(1);
+          fetchSoftware(value);
+        }}
+        style={{ width: 200 }}
+      />
+      <Button type="primary" onClick={() => navigate("new", {relative: "path"})}>Add software</Button>
+      </Flex>
       <br />
       <div className="software-row software-header">
         <span>ID</span>
@@ -82,7 +105,7 @@ export default function Software() {
       </div>
       <Listy
         virtual
-        items={items}
+        items={software}
         height={400}
         rowKey="id"
         itemRender={item => (
@@ -108,6 +131,8 @@ export default function Software() {
           </div>
         )}
         />
+      <br />
+      <Button onClick={loadMore}>Load more</Button>
     </>
   );
 }

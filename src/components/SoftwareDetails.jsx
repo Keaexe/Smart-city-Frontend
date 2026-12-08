@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_PATH } from "../constants";
-import { Spin, Form, Input, Button, notification, Checkbox } from "antd";
+import { Spin, Form, Input, Button, notification, Checkbox, Upload } from "antd";
 import { useParams } from "react-router";
 
 export default function SoftwareDetails() {
@@ -32,12 +32,14 @@ export default function SoftwareDetails() {
       return;
     }
 
+    const formData = new FormData();
+    Object.entries(changes).forEach(([key, value]) => formData.append(key, value));
+
     setSaving(true);
     try {
       const res = await fetch(API_PATH + "/software/" + id, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(changes)
+        body: formData
       });
       if (!res.ok)
         throw Error(res.status + " " + res.statusText);
@@ -56,13 +58,22 @@ export default function SoftwareDetails() {
   }
 
   if (error) {
-    return <p style={{color: "red"}}> Could not fetch software:<br/>{ error.message } </p>
+    return <p style={{ color: "red" }}> Could not fetch software:<br />{error.message} </p>
   }
   if (!software) {
     return <Spin />;
   }
 
   const required = [{ required: true, whitespace: true }];
+
+  // the field value becomes the selected File; beforeUpload returning false prevents antd from uploading it
+  const ModifyButton = ({ name }) => (
+    <Form.Item name={name} getValueFromEvent={(e) => e.file}>
+      <Upload beforeUpload={() => false} maxCount={1} accept="image/*">
+        <Button>Modify</Button>
+      </Upload>
+    </Form.Item>
+  );
 
   return (
     <>
@@ -73,7 +84,6 @@ export default function SoftwareDetails() {
         <br />
         Last modified: {new Date(software.last_modified).toLocaleString("fr")} by {software.last_modified_by}
       </p>
-      <img src={software.picture} alt="Software Logo" />
       <Form
         layout="vertical"
         initialValues={software}
@@ -81,6 +91,9 @@ export default function SoftwareDetails() {
         autoComplete="off"
         style={{ maxWidth: 600 }}
       >
+        <h4>Logo :</h4>
+        <img src={software.logo} alt="Software Logo" />
+        <ModifyButton name="logo"/>
         <Form.Item label="Name" name="name" rules={required}>
           <Input />
         </Form.Item>
@@ -93,9 +106,17 @@ export default function SoftwareDetails() {
         <Form.Item label={null} name="is_open" valuePropName="checked">
           <Checkbox>Open Source</Checkbox>
         </Form.Item>
+        <h4>Screenshot 1 :</h4>
         <img src={software.screenshot_1} alt="Screenshot 1" />
+        <ModifyButton name="screenshot_1"/>
+
+        <h4>Screenshot 2 :</h4>
         <img src={software.screenshot_2} alt="Screenshot 2" />
+        <ModifyButton name="screenshot_2"/>
+
+        <h4>Screenshot 3 :</h4>
         <img src={software.screenshot_3} alt="Screenshot 3" />
+        <ModifyButton name="screenshot_3"/>
         <Form.Item>
           <Button type="primary" htmlType="submit" loading={saving}>Save</Button>
           <Button htmlType="reset" style={{ marginLeft: 8 }}>Reset</Button>
