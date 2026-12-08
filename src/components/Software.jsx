@@ -87,10 +87,10 @@ export default function Software() {
       <Flex justify="space-between">
       <Input.Search
         placeholder="Search a software"
-        onChange={(e) => {
-          setQuery(e.target.value);
+        onSearch={(value) => {
+          setQuery(value);
           setPage(1);
-          fetchSoftware(e.target.value);
+          fetchSoftware(value);
         }}
         style={{ width: 200 }}
       />
