@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    image: smart-city-frontend
+    ports:
+      - "5173:80"
+    restart: unless-stopped
