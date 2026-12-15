@@ -5,7 +5,7 @@ export const fetchWithAuth = (url, options = {}) => {
   const token = localStorage.getItem("access_token");
 
   if (!token) {
-    throw new Error("Session absente. Reconnecte-toi.");
+    throw new Error("Disconnected. Please login.");
   }
 
   const headers = new Headers(options.headers);
