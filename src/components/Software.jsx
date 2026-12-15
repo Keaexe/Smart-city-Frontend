@@ -1,21 +1,34 @@
-import { Flex, Listy, Popconfirm, Input, Spin, Button, notification } from 'antd';
+import { Flex, Listy, Popconfirm, Input, Spin, Button, notification, Select, Checkbox } from 'antd';
 import { API_PATH } from '../constants';
 import { useNavigate } from 'react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Software() {
   const [software, setSoftware] = useState(null);
-  const [query, setQuery] = useState("");
+  const filters = useRef({});
   const [error, setError] = useState(null);
-  const [page, setPage] = useState(1);
+  const page = useRef(1);
   const navigate = useNavigate();
   const [notifAPI, antdContextHolder] = notification.useNotification();
   useEffect(() => {fetchSoftware()}, []);
 
-  async function fetchSoftware(name) {
+  // builds the params query string
+  function toQuery(params) {
+    const query = new URLSearchParams(
+      Object.entries(params).filter(([, value]) => value !== undefined && value !== "")
+    ).toString();
+    return query ? "?" + query : "";
+  }
+
+  function search(changes) {
+    filters.current = { ...filters.current, ...changes };
+    page.current = 1;
+    fetchSoftware(filters.current);
+  }
+
+  async function fetchSoftware(params = {}) {
     try {
-      const res = await fetch(API_PATH + "/software/search"
-        + (name ? "?name=" + encodeURIComponent(name) : ""));
+      const res = await fetch(API_PATH + "/software/search" + toQuery(params));
       if (res.status === 404) { // no software for the search
         setSoftware([]);
         return;
@@ -31,8 +44,7 @@ export default function Software() {
 
   async function loadMore() {
     try {
-      const res = await fetch(API_PATH + "/software/search?page=" + (page + 1)
-        + (query ? "&name=" + encodeURIComponent(query) : ""));
+      const res = await fetch(API_PATH + "/software/search" + toQuery({ ...filters.current, page: page.current + 1 }));
       if (res.status === 404) {
         notifAPI.info({ title: "No more software to load" });
         return;
@@ -42,7 +54,7 @@ export default function Software() {
       }
       const next = await res.json();
       setSoftware(list => [...list, ...next]);
-      setPage(page + 1);
+      page.current++;
     } catch (e) {
       notifAPI.error({
         title: "Could not load more software",
@@ -85,15 +97,27 @@ export default function Software() {
       <h1>Software</h1>
       <br />
       <Flex justify="space-between">
+      <Flex gap="small" align="center">
       <Input.Search
         placeholder="Search a software"
-        onSearch={(value) => {
-          setQuery(value);
-          setPage(1);
-          fetchSoftware(value);
-        }}
+        onSearch={(value) => search({ name: value })}
         style={{ width: 200 }}
       />
+      <Select
+        prefix="Filter by :"
+        defaultValue=""
+        onChange={(value) => search({ open: value })}
+        options={[
+          { value: "", label: "Everything" },
+          { value: "true", label: "Open" },
+          { value: "false", label: "Proprietary" },
+        ]}
+        style={{ width: 200 }}
+      />
+      <Checkbox onChange={(e) => search({ only_current: e.target.checked ? "false" : undefined })}>
+        Show draft and old software
+      </Checkbox>
+      </Flex>
       <Button type="primary" onClick={() => navigate("new", {relative: "path"})}>Add software</Button>
       </Flex>
       <br />
