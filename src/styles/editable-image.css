@@ -1,0 +1,56 @@
+/* AI MADE (claude opus 5.5)*/
+
+/* Editable image: click to pick a new file, pen shown on hover/focus */
+
+.editable-image {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.editable-image img {
+  display: block;
+  transition: filter 0.2s;
+}
+
+.editable-image__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 120px;
+  font-size: 32px;
+  color: #999;
+  border: 1px dashed #bbb;
+  border-radius: 6px;
+}
+
+.editable-image__pen {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  font-size: 28px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.editable-image:hover img,
+:focus-visible > .editable-image img {
+  filter: brightness(0.6);
+}
+
+.editable-image:hover .editable-image__placeholder,
+:focus-visible > .editable-image .editable-image__placeholder {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.editable-image:hover .editable-image__pen,
+:focus-visible > .editable-image .editable-image__pen {
+  opacity: 1;
+}

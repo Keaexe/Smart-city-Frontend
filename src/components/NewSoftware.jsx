@@ -1,17 +1,23 @@
 // AI MADE COMPONENT (claude opus 5.5)
 import { useState } from "react";
-import { API_PATH } from "../constants";
-import { Form, Input, Button, notification, Checkbox, Upload } from "antd";
+import { checkType } from "../utils/checkImageType";
+import { API_PATH, IMAGE_ACCEPT } from "../constants";
+import { Form, Input, Button, notification, Checkbox, Upload, message } from "antd";
 import { useNavigate } from "react-router";
 
-// the field value becomes the selected File; beforeUpload returning false prevents antd from uploading it
-const UploadButton = ({ name }) => (
-  <Form.Item name={name} getValueFromEvent={(e) => e.file}>
-    <Upload beforeUpload={() => false} maxCount={1} accept="image/*">
-      <Button>Upload</Button>
-    </Upload>
-  </Form.Item>
-);
+const UploadButton = ({ name }) => {
+  const [messageAPI, messageContextHolder] = message.useMessage();
+  return (
+    <>
+      {messageContextHolder}
+      <Form.Item name={name} getValueFromEvent={(e) => e.file}>
+        <Upload beforeUpload={file => checkType(file, messageAPI.error)} maxCount={1} accept={IMAGE_ACCEPT}>
+          <Button>Upload</Button>
+        </Upload>
+      </Form.Item>
+    </>
+  );
+};
 
 export default function NewSoftware() {
   const [saving, setSaving] = useState(false);

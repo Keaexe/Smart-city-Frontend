@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { API_PATH } from "../constants";
-import { Spin, Form, Input, Button, notification, Checkbox, Upload } from "antd";
+import { Spin, Form, Input, Button, notification, Checkbox } from "antd";
 import { useParams } from "react-router";
+import EditableImage from "./EditableImage";
 
 export default function SoftwareDetails() {
   const [software, setSoftware] = useState(null);
@@ -66,15 +67,6 @@ export default function SoftwareDetails() {
 
   const required = [{ required: true, whitespace: true }];
 
-  // the field value becomes the selected File; beforeUpload returning false prevents antd from uploading it
-  const ModifyButton = ({ name }) => (
-    <Form.Item name={name} getValueFromEvent={(e) => e.file}>
-      <Upload beforeUpload={() => false} maxCount={1} accept="image/*">
-        <Button>Modify</Button>
-      </Upload>
-    </Form.Item>
-  );
-
   return (
     <>
       {antdContextHolder}
@@ -92,8 +84,9 @@ export default function SoftwareDetails() {
         style={{ maxWidth: 600 }}
       >
         <h4>Logo :</h4>
-        <img src={software.logo} alt="Software Logo" />
-        <ModifyButton name="logo"/>
+        <Form.Item name="logo">
+          <EditableImage src={software.logo} alt="Software Logo" />
+        </Form.Item>
         <Form.Item label="Name" name="name" rules={required}>
           <Input />
         </Form.Item>
@@ -107,16 +100,19 @@ export default function SoftwareDetails() {
           <Checkbox>Open Source</Checkbox>
         </Form.Item>
         <h4>Screenshot 1 :</h4>
-        <img src={software.screenshot_1} alt="Screenshot 1" />
-        <ModifyButton name="screenshot_1"/>
+        <Form.Item name="screenshot_1">
+          <EditableImage src={software.screenshot_1} alt="Screenshot 1" />
+        </Form.Item>
 
         <h4>Screenshot 2 :</h4>
-        <img src={software.screenshot_2} alt="Screenshot 2" />
-        <ModifyButton name="screenshot_2"/>
+        <Form.Item name="screenshot_2">
+          <EditableImage src={software.screenshot_2} alt="Screenshot 2" />
+        </Form.Item>
 
         <h4>Screenshot 3 :</h4>
-        <img src={software.screenshot_3} alt="Screenshot 3" />
-        <ModifyButton name="screenshot_3"/>
+        <Form.Item name="screenshot_3">
+          <EditableImage src={software.screenshot_3} alt="Screenshot 3" />
+        </Form.Item>
         <Form.Item>
           <Button type="primary" htmlType="submit" loading={saving}>Save</Button>
           <Button htmlType="reset" style={{ marginLeft: 8 }}>Reset</Button>
