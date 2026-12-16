@@ -2,6 +2,7 @@ import { Flex, Listy, Popconfirm, Input, Spin, Button, notification, Select, Che
 import { API_PATH } from '../constants';
 import { useNavigate } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
+import { fetchWithAuth } from '../context/Auth';
 
 export default function Software() {
   const [software, setSoftware] = useState(null);
@@ -28,7 +29,7 @@ export default function Software() {
 
   async function fetchSoftware(params = {}) {
     try {
-      const res = await fetch(API_PATH + "/software/search" + toQuery(params));
+      const res = (await fetchWithAuth(API_PATH + "/software/search" + toQuery(params)));
       if (res.status === 404) { // no software for the search
         setSoftware([]);
         return;
@@ -44,7 +45,7 @@ export default function Software() {
 
   async function loadMore() {
     try {
-      const res = await fetch(API_PATH + "/software/search" + toQuery({ ...filters.current, page: page.current + 1 }));
+      const res = await fetchWithAuth(API_PATH + "/software/search" + toQuery({ ...filters.current, page: page.current + 1 }));
       if (res.status === 404) {
         notifAPI.info({ title: "No more software to load" });
         return;
@@ -67,7 +68,7 @@ export default function Software() {
 
   async function deleteSoftware(id) {
     try {
-      const res = await fetch(API_PATH + "/software/" + id, { method: "delete" });
+      const res = await fetchWithAuth(API_PATH + "/software/" + id, { method: "delete" });
       if (res.ok) {
         setSoftware(list => list.filter(e => e.id !== id));
       } else {
