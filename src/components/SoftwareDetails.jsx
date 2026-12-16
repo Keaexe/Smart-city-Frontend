@@ -3,6 +3,7 @@ import { API_PATH } from "../constants";
 import { Spin, Form, Input, Button, notification, Checkbox } from "antd";
 import { useParams } from "react-router";
 import EditableImage from "./EditableImage";
+import { fetchWithAuth } from "../context/Auth";
 
 export default function SoftwareDetails() {
   const [software, setSoftware] = useState(null);
@@ -38,7 +39,7 @@ export default function SoftwareDetails() {
 
     setSaving(true);
     try {
-      const res = await fetch(API_PATH + "/software/" + id, {
+      const res = await fetchWithAuth(API_PATH + "/software/" + id, {
         method: "PATCH",
         body: formData
       });
