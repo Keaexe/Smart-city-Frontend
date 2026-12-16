@@ -1,10 +1,14 @@
 import { createBrowserRouter } from "react-router";
+
 import Layout from "./components/Layout";
 import Home from "./components/Home";
 import Software from "./components/Software"
 import SoftwareDetails from "./components/SoftwareDetails";
 import NewSoftware from "./components/NewSoftware";
+import Users from "./components/Users";
+
 import { TABS } from "./constants";
+import UserForm from "./components/users/UserForm";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +30,12 @@ const router = createBrowserRouter([
       },
       {
         path: TABS[2].path,
-        element: <h1>This is the user component</h1>
+        children: [
+          {index: true, element: <Users />},
+          { path: "new", element: <UserForm key="create" /> },
+          {path:":id", element:<UserForm />},
+        ]
+        
       },
       {
         path: TABS[3].path,
