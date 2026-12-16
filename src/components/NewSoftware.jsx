@@ -1,3 +1,4 @@
+// AI MADE COMPONENT (claude opus 5.5)
 import { useState } from "react";
 import { API_PATH } from "../constants";
 import { Form, Input, Button, notification, Checkbox, Upload } from "antd";
