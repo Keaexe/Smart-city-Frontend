@@ -1,4 +1,5 @@
 export const API_PATH = "http://localhost:3000/API/V1";
+export const IMAGE_ACCEPT = ".webp,.png,.jpg,.jpeg"; // file picker filter, the user can bypass it
 export const TABS = [
   {
     path: "/software",
