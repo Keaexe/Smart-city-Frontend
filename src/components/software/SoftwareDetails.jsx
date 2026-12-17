@@ -19,6 +19,7 @@ export default function SoftwareDetails() {
       if (!res.ok)
         throw Error(res.status + " " + res.statusText);
       setSoftware(await res.json());
+      setError(null);
     } catch (e) {
       setError(e);
     }
