@@ -79,7 +79,6 @@ const Login = ({ setToken }) => {
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
           autoComplete="off"
-          styles={{ height: "100%" }}
         >
           {serverError && (
             <Form.Item wrapperCol={{ span: 24 }}>
