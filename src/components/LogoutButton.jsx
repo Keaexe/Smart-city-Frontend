@@ -8,7 +8,7 @@ export default function LogoutButton() {
 
   return (
     <Button color="purple" onClick={logout}>
-      Se déconnecter
+      Log out
     </Button>
   );
 }
