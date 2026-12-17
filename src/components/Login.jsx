@@ -27,7 +27,7 @@ const Login = ({ setToken }) => {
         } else if (!error.response) {
           setServerError("Server is not reachable.");
         } else {
-          let errors = error.response.data.errors;
+          let errors = error.response?.data.errors;
 
           setServerError(
             Array.isArray(errors) && errors.length > 0

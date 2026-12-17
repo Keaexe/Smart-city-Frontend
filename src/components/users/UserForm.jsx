@@ -25,7 +25,7 @@ function getErrorMessage(error) {
   }
 
   const errors = data?.errors;
-  const hasValidationErrors = status === 422;
+  const hasValidationErrors = status === 422 && errors !== undefined;
 
   if (hasValidationErrors) {
     return errors.map((item) => item.message).join("\n");
