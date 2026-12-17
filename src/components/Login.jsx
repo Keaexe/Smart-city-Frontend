@@ -93,7 +93,7 @@ const Login = ({ setToken }) => {
             name="username"
             rules={[
               { required: true, message: "Please input your username!" },
-              { min: 3, max: 50, message: "" },
+              { min: 3, max: 50, message: "Username must be 3–50 characters." },
             ]}
           >
             <Input />
