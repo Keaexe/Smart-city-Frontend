@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 // Docs : https://ant.design/components/
-import { Flex, Space, Table, Avatar, Button, Input, theme as antdTheme } from "antd";
+import { Flex, Space, Table, Avatar, Button, Input } from "antd";
 
 import { axiosBasedAPI as api } from "../api/client";
 import DeleteUserButton from "./users/DeleteUserButton";
