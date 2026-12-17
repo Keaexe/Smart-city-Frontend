@@ -204,7 +204,7 @@ export default function UserForm() {
               rules={[
                 {
                   type: "url",
-                  message: "InvalidURL.",
+                  message: "Invalid URL.",
                 },
               ]}
             >
