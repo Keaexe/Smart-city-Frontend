@@ -38,12 +38,12 @@ const CheckSession = ({ children, setToken }) => {
     return (
       <Result
         status="error"
-        title="Impossible de vérifier la session"
-        subTitle="Réessaie ou reconnecte-toi."
+        title="Could not verify your session"
+        subTitle="Try again or log in again."
         extra={
           <Space>
             <Button onClick={() => window.location.reload()}>
-              Réessayer
+              Try again
             </Button>
             <LogoutButton />
           </Space>

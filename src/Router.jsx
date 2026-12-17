@@ -2,9 +2,9 @@ import { createBrowserRouter } from "react-router";
 
 import Layout from "./components/Layout";
 import Home from "./components/Home";
-import Software from "./components/Software"
-import SoftwareDetails from "./components/SoftwareDetails";
-import NewSoftware from "./components/NewSoftware";
+import Software from "./components/software/Software"
+import SoftwareDetails from "./components/software/SoftwareDetails";
+import NewSoftware from "./components/software/NewSoftware";
 import Users from "./components/Users";
 
 import { TABS } from "./constants";
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
           { path: "new", element: <UserForm key="create" /> },
           {path:":id", element:<UserForm />},
         ]
-        
+
       },
       {
         path: TABS[3].path,

@@ -69,7 +69,7 @@ const DeleteUserButton = ({ userId, userName, onSuccess }) => {
         cancelButtonProps={{ disabled: confirmLoading }}
         closable={!confirmLoading}
       >
-        <p>Confirm #{userId} '{userName}' deletion? This action cannot be reverse.</p>
+        <p>Confirm #{userId} '{userName}' deletion? This action cannot be undone.</p>
 
         {serverError && (
           <Alert type="error" showIcon description={serverError} />

@@ -1,8 +1,8 @@
-import { Flex, Listy, Popconfirm, Input, Spin, Button, notification, Select, Checkbox } from 'antd';
-import { API_PATH } from '../constants';
+import { Alert, Flex, Listy, Popconfirm, Input, Spin, Button, notification, Select, Checkbox } from 'antd';
+import { API_PATH } from '../../constants';
 import { useNavigate } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
-import { fetchWithAuth } from '../context/Auth';
+import { fetchWithAuth } from '../../context/Auth';
 
 export default function Software() {
   const [software, setSoftware] = useState(null);
@@ -32,12 +32,14 @@ export default function Software() {
       const res = (await fetchWithAuth(API_PATH + "/software/search" + toQuery(params)));
       if (res.status === 404) { // no software for the search
         setSoftware([]);
+        setError(null);
         return;
       }
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
       setSoftware(await res.json());
+      setError(null);
     } catch (e) {
       setError(e);
     }
@@ -85,8 +87,8 @@ export default function Software() {
     }
   }
 
-  if (error) {
-    return <p style={{color: "red"}}> Could not fetch software:<br/>{ error.message } </p>
+  if (error && !software) {
+    return <Alert type="error" showIcon title="Could not fetch software" description={error.message} />
   }
   if (!software) {
     return <Spin />;
@@ -122,6 +124,7 @@ export default function Software() {
       <Button type="primary" onClick={() => navigate("new", {relative: "path"})}>Add software</Button>
       </Flex>
       <br />
+      {error && <Alert type="error" showIcon title="Could not fetch software" description={error.message} />}
       <div className="software-row software-header">
         <span>ID</span>
         <span>Name</span>

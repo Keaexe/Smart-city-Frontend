@@ -27,7 +27,7 @@ const Login = ({ setToken }) => {
         } else if (!error.response) {
           setServerError("Server is not reachable.");
         } else {
-          let errors = error.response.data.errors;
+          let errors = error.response?.data.errors;
 
           setServerError(
             Array.isArray(errors) && errors.length > 0
@@ -79,7 +79,6 @@ const Login = ({ setToken }) => {
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
           autoComplete="off"
-          styles={{ height: "100%" }}
         >
           {serverError && (
             <Form.Item wrapperCol={{ span: 24 }}>
@@ -93,7 +92,7 @@ const Login = ({ setToken }) => {
             name="username"
             rules={[
               { required: true, message: "Please input your username!" },
-              { min: 3, max: 50, message: "" },
+              { min: 3, max: 50, message: "Username must be 3–50 characters." },
             ]}
           >
             <Input />
@@ -109,7 +108,7 @@ const Login = ({ setToken }) => {
 
           <Form.Item wrapperCol={{ span: 24 }} style={{ paddingLeft: "1rem" }}>
             <Typography.Text type="secondary">
-              <span style={{ color: "red" }}>*</span>: Field markex with a star
+              <span style={{ color: "red" }}>*</span>: Field marked with a star
               (<span style={{ color: "red" }}>*</span>) are required.
             </Typography.Text>
           </Form.Item>
