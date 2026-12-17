@@ -5,7 +5,7 @@ import { Alert, Button, Descriptions, Flex, Form, Input, Spin } from "antd";
 import { axiosBasedAPI as api } from "../../api/client";
 import PromoteUserButton from "./PromoteUserButton";
 import DeleteUserButton from "./DeleteUserButton";
-import { roleToColorMap } from "../Users";
+import { ROLE_COLORS } from "../../constants";
 
 function getErrorMessage(error) {
   if (!error.response) {
@@ -151,7 +151,7 @@ export default function UserForm() {
               key: "role",
               label: "Role",
               children: (
-                <span style={{ color: roleToColorMap[user.role] }}>
+                <span style={{ color: ROLE_COLORS[user.role] }}>
                   {user.role}
                 </span>
               ),
