@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { API_PATH } from "../constants";
+import { API_PATH } from "../../constants";
 import { Spin, Form, Input, Button, notification, Checkbox } from "antd";
 import { useParams } from "react-router";
-import EditableImage from "./EditableImage";
-import { fetchWithAuth } from "../context/Auth";
+import EditableImage from "../EditableImage";
+import { fetchWithAuth } from "../../context/Auth";
 
 export default function SoftwareDetails() {
   const [software, setSoftware] = useState(null);

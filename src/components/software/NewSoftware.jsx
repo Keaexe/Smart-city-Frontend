@@ -1,7 +1,7 @@
 // AI MADE COMPONENT (claude opus 5.5)
 import { useState } from "react";
-import { checkType } from "../utils/checkImageType";
-import { API_PATH, IMAGE_ACCEPT } from "../constants";
+import { checkType } from "../../utils/checkImageType";
+import { API_PATH, IMAGE_ACCEPT } from "../../constants";
 import { Form, Input, Button, notification, Checkbox, Upload, message } from "antd";
 import { useNavigate } from "react-router";
 

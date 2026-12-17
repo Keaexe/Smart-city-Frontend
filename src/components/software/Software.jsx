@@ -1,8 +1,8 @@
 import { Flex, Listy, Popconfirm, Input, Spin, Button, notification, Select, Checkbox } from 'antd';
-import { API_PATH } from '../constants';
+import { API_PATH } from '../../constants';
 import { useNavigate } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
-import { fetchWithAuth } from '../context/Auth';
+import { fetchWithAuth } from '../../context/Auth';
 
 export default function Software() {
   const [software, setSoftware] = useState(null);
