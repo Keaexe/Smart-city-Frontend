@@ -32,12 +32,14 @@ export default function Software() {
       const res = (await fetchWithAuth(API_PATH + "/software/search" + toQuery(params)));
       if (res.status === 404) { // no software for the search
         setSoftware([]);
+        setError(null);
         return;
       }
       if (!res.ok) {
         throw Error(res.status + " " + res.statusText)
       }
       setSoftware(await res.json());
+      setError(null);
     } catch (e) {
       setError(e);
     }
