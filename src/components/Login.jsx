@@ -109,7 +109,7 @@ const Login = ({ setToken }) => {
 
           <Form.Item wrapperCol={{ span: 24 }} style={{ paddingLeft: "1rem" }}>
             <Typography.Text type="secondary">
-              <span style={{ color: "red" }}>*</span>: Field markex with a star
+              <span style={{ color: "red" }}>*</span>: Field marked with a star
               (<span style={{ color: "red" }}>*</span>) are required.
             </Typography.Text>
           </Form.Item>
