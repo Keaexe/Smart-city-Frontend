@@ -4,6 +4,7 @@ import { Spin, Form, Input, Button, notification, Checkbox } from "antd";
 import { useParams } from "react-router";
 import EditableImage from "../EditableImage";
 import { fetchWithAuth } from "../../context/Auth";
+import { BackButton } from "../BackButton";
 
 export default function SoftwareDetails() {
   const [software, setSoftware] = useState(null);
@@ -72,6 +73,7 @@ export default function SoftwareDetails() {
   return (
     <>
       {antdContextHolder}
+      <BackButton />
       <h1>{software.name}</h1>
       <p>
         Id: {software.id}

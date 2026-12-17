@@ -6,6 +6,7 @@ import Software from "./components/software/Software"
 import SoftwareDetails from "./components/software/SoftwareDetails";
 import NewSoftware from "./components/software/NewSoftware";
 import Users from "./components/Users";
+import History from "./components/History";
 
 import { TABS } from "./constants";
 import UserForm from "./components/users/UserForm";
@@ -43,7 +44,7 @@ const router = createBrowserRouter([
       },
       {
         path: TABS[4].path,
-        element: <h1>This is the history component</h1>
+        element: <History />
       },
       {
         path: TABS[5].path,
