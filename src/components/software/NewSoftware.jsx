@@ -4,6 +4,7 @@ import { checkType } from "../../utils/checkImageType";
 import { API_PATH, IMAGE_ACCEPT } from "../../constants";
 import { Form, Input, Button, notification, Checkbox, Upload, message } from "antd";
 import { useNavigate } from "react-router";
+import { fetchWithAuth } from "../../context/Auth";
 
 const UploadButton = ({ name }) => {
   const [messageAPI, messageContextHolder] = message.useMessage();
@@ -32,7 +33,7 @@ export default function NewSoftware() {
 
     setSaving(true);
     try {
-      const res = await fetch(API_PATH + "/software", {
+      const res = await fetchWithAuth(API_PATH + "/software", {
         method: "POST",
         body: formData
       });
