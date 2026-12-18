@@ -5,6 +5,8 @@ import { Alert, Button, Descriptions, Flex, Form, Input, Spin } from "antd";
 import { axiosBasedAPI as api } from "../../api/client";
 import PromoteUserButton from "./PromoteUserButton";
 import DeleteUserButton from "./DeleteUserButton";
+import { BackButton } from "../BackButton";
+
 import { ROLE_COLORS } from "../../constants";
 
 function getErrorMessage(error) {
@@ -124,12 +126,7 @@ export default function UserForm() {
     <Flex vertical gap="middle" style={{ maxWidth: 600 }}>
       <h1>{isEditing ? "Modify user" : "Add user"}</h1>
 
-      <Button
-        onClick={() => navigate("/user")}
-        style={{ alignSelf: "flex-start" }}
-      >
-        Back to users
-      </Button>
+      <BackButton style={{ alignSelf: "flex-start" }}/>
 
       {serverError && (
         <Alert
