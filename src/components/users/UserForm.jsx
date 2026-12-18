@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Alert, Button, Descriptions, Flex, Form, Input, Spin } from "antd";
+import { Alert, Avatar, Image, Button, Descriptions, Flex, Form, Input, Spin } from "antd";
 
 import { axiosBasedAPI as api } from "../../api/client";
 import PromoteUserButton from "./PromoteUserButton";
@@ -193,7 +193,7 @@ export default function UserForm() {
               <Input.Password autoComplete="new-password" />
             </Form.Item>
           )}
-
+          {isEditing && user && (<Image preview={{actionsRender: () => null}} height={100} maxWidth={100} src={user.profile_picture_path} />)}
           {isEditing && (
             <Form.Item
               label="Profile picture URL"

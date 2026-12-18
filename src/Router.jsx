@@ -7,9 +7,12 @@ import SoftwareDetails from "./components/software/SoftwareDetails";
 import NewSoftware from "./components/software/NewSoftware";
 import Users from "./components/Users";
 import History from "./components/History";
+import Review from "./components/review/Review";
 
 import { TABS } from "./constants";
 import UserForm from "./components/users/UserForm";
+import ReviewForm from "./components/review/ReviewForm";
+
 
 const router = createBrowserRouter([
   {
@@ -40,7 +43,12 @@ const router = createBrowserRouter([
       },
       {
         path: TABS[3].path,
-        element: <h1>This is the review component</h1>
+        children: [
+          { index: true, element: <Review /> },
+          { path: "new", element: <ReviewForm key="create" /> },
+          { path: ":id", element: <ReviewForm /> },
+        ]
+        
       },
       {
         path: TABS[4].path,
