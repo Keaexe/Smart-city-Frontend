@@ -118,18 +118,7 @@ const History = () => {
             </>
         )
       },
-    },
-    {
-      title: "User role",
-      key: "role",
-      dataIndex: "role",
-      render: (_, record) => {
-        let user = record.user_history_userTouser;
-        return (
-            <span style={{ color: ROLE_COLORS[user.role] }}>{user.role}</span>
-        )
-    },
-    },
+    }
   ];
 
   return (
