@@ -16,7 +16,7 @@ export default function SoftwareDetails() {
 
   async function fetchSoftware() {
     try {
-      const res = await fetch(API_PATH + "/software/" + id);
+      const res = await fetchWithAuth(API_PATH + "/software/" + id);
       if (!res.ok)
         throw Error(res.status + " " + res.statusText);
       setSoftware(await res.json());
