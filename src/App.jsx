@@ -1,6 +1,9 @@
 import { RouterProvider } from 'react-router/dom';
 import { useState } from 'react'
 import { ConfigProvider, theme as antdTheme } from 'antd';
+import enUS from 'antd/locale/en_US';
+import frFR from 'antd/locale/fr_FR';
+import { useTranslation } from 'react-i18next';
 
 import Theme from './context/Theme'
 import router from './Router';
