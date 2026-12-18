@@ -17,3 +17,25 @@
   font-size: 12px;
   font-weight: 600;
 }
+.category-row,
+.alternative-row {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+.category-row {
+  grid-template-columns: 4rem 4rem minmax(8rem, 1fr) 14rem;
+}
+
+.alternative-row {
+  grid-template-columns: 4rem minmax(8rem, 1fr) minmax(8rem, 1fr) 14rem;
+}
+
+.category-header,
+.alternative-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+}
