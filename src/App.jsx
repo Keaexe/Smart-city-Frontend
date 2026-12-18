@@ -7,8 +7,10 @@ import router from './Router';
 import Login from './components/Login'
 import { AuthContext } from "./context/Auth";
 import CheckSession from './components/CheckSession';
+import { useTranslation } from 'react-i18next';
 
 function App() {
+  const { i18n } = useTranslation();
   const [theme, setTheme] = useState('light');
   const [token, setToken] = useState(localStorage.getItem("access_token") || "");
 
@@ -19,7 +21,7 @@ function App() {
 
   return (
     <Theme.Provider value={{ theme, setTheme }}>
-      <ConfigProvider theme={{ algorithm: theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm }}>
+      <ConfigProvider locale={i18n.language === 'fr' ? frFR : enUS} theme={{ algorithm: theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm }}>
         <AuthContext.Provider value={{logout}}>
           {
             token
