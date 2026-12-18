@@ -68,11 +68,13 @@ export default function Software() {
     }
   }
 
-  async function deleteSoftware(id) {
+  // the search returns drafts: delete the whole software, or only the draft when drafts are shown
+  async function deleteSoftware(item) {
     try {
-      const res = await fetchWithAuth(API_PATH + "/software/" + id, { method: "delete" });
+      const url = filters.current.only_current === "false" ? "/software/draft/" + item.id : "/software/" + item.software;
+      const res = await fetchWithAuth(API_PATH + url, { method: "delete" });
       if (res.ok) {
-        setSoftware(list => list.filter(e => e.id !== id));
+        setSoftware(list => list.filter(e => e.id !== item.id));
       } else {
         notifAPI.error({
           title: "Could not delete software",
@@ -138,17 +140,17 @@ export default function Software() {
         rowKey="id"
         itemRender={item => (
           <div className="software-row">
-            <span>{item.id}</span>
+            <span>{item.software ?? "new draft"}</span>
             <span>{item.name}</span>
             <span>{item.short_description}</span>
             <span>
               <Flex gap="small" wrap>
-              <Button onClick={() => navigate(item.id.toString(), {relative: "path"})}>See/Modify</Button>
+              <Button disabled={item.software === null} onClick={() => navigate(item.software.toString(), {relative: "path"})}>See/Modify</Button>
 
               <Popconfirm
                 title="Delete"
                 description="Are you sure to delete this software?"
-                onConfirm={() => { deleteSoftware(item.id) }}
+                onConfirm={() => { deleteSoftware(item) }}
                 okText="Yes"
                 cancelText="No"
               >

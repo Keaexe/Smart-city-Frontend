@@ -112,7 +112,7 @@ const History = () => {
                 <Flex align="center">
                     <Avatar src={software.logo}/>
                 
-                    <span>{software.name}</span>
+                    <span>{software.draft.name}</span>
                 </Flex>
             </Link>
             </>

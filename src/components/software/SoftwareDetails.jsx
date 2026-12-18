@@ -41,7 +41,7 @@ export default function SoftwareDetails() {
 
     setSaving(true);
     try {
-      const res = await fetchWithAuth(API_PATH + "/software/" + id, {
+      const res = await fetchWithAuth(API_PATH + "/software/draft/" + software.current_draft, {
         method: "PATCH",
         body: formData
       });
