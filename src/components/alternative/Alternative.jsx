@@ -1,4 +1,4 @@
-import { Flex, Listy, Popconfirm, Input, Spin, Button, Checkbox, notification } from 'antd';
+import { Flex, Listy, Popconfirm, Input, Spin, Button, notification } from 'antd';
 import { API_PATH } from '../../constants';
 import { useNavigate } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
@@ -38,12 +38,14 @@ export default function Alternative() {
             const res = await fetchWithAuth(API_PATH + "/alternative" + toQuery(params));
             if (res.status === 404) {
                 setAlternatives([]);
+                setError(null);
                 return;
             }
             if (!res.ok) {
                 throw Error(res.status + " " + res.statusText);
             }
             setAlternatives(await res.json());
+             setError(null);
         } catch (e) {
             setError(e);
         }
@@ -104,16 +106,12 @@ export default function Alternative() {
             <h1>{t("alternative.title")}</h1>
             <br />
             <Flex justify="space-between">
-                <Flex gap="small" align="center">
-                    <Input.Search
+                <Input.Search
                         placeholder={t("alternative.search")}
-                        onSearch={(value) => search({ name: value })}
-                        style={{ width: 200 }}
-                    />
-                    <Checkbox onChange={(e) => search({ only_current: e.target.checked ? "false" : undefined })}>
-                        {t("alternative.showDraft")}
-                    </Checkbox>
-                </Flex>
+                        onSearch={(value) => search(value)}
+                        allowClear
+                         style={{ width: 200 }}
+                />
                 <Button type="primary" onClick={() => navigate("new", { relative: "path" })}>{t("alternative.add")}</Button>
             </Flex>
             <br />
