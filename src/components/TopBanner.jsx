@@ -2,7 +2,7 @@ import { useContext } from "react";
 
 import Theme from "../context/Theme";
 import LogoutButton from "./LogoutButton";
-import Translation from "./Translation.jsx";
+import Translation from "../Translation.jsx";
 
 function TopBanner() {
   const { theme, setTheme } = useContext(Theme);
