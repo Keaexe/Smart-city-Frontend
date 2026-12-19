@@ -9,6 +9,15 @@ import Users from "./components/Users";
 import History from "./components/History";
 import Review from "./components/review/Review";
 
+
+import Category from "./components/category/Category";
+import CategoryForm from "./components/category/CategoryForm";
+import NewCategory from "./components/category/NewCategory";
+import Alternative from "./components/alternative/Alternative";
+import AlternativeForm from "./components/alternative/AlternativeForm";
+import NewAlternative from "./components/alternative/NewAlternative";
+
+
 import { TABS } from "./constants";
 import UserForm from "./components/users/UserForm";
 import ReviewForm from "./components/review/ReviewForm";
@@ -29,8 +38,12 @@ const router = createBrowserRouter([
         ]
       },
       {
-        path: TABS[1].path,
-        element: <h1>This is the category component</h1>
+         path: TABS[1].path,
+        children: [
+          {index: true, element: <Category />},
+          {path:"new", element: <NewCategory/>},
+          {path: ":id",element: <CategoryForm/>}
+        ]
       },
       {
         path: TABS[2].path,
@@ -55,8 +68,12 @@ const router = createBrowserRouter([
         element: <History />
       },
       {
-        path: TABS[5].path,
-        element: <h1>This is the alternatives component</h1>
+       path: TABS[5].path,
+        children:[
+          { index: true, element: <Alternative/>},
+          { path: "new", element: <NewAlternative/>},
+          { path: ":id", element: <AlternativeForm/>}
+        ]
       },
     ],
   },
