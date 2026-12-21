@@ -106,7 +106,7 @@ export default function Category() {
             <Flex justify="space-between">
                 <Input.Search
                     placeholder={t("category.search")}
-                    onSearch={(value) => search({ name: value })}
+                     onSearch={(value) => search(value)}
                     style={{ width: 200 }}
                 />
                 <Button type="primary" onClick={() => navigate("new", { relative: "path" })}>{t("category.add")}</Button>
